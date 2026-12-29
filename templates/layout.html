@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SmartHire AI — Find work that moves you forward{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">S</span><span>smart<span class="brand-green">hire</span><sup>AI</sup></span></a>
+  <nav>
+    <a href="{{ url_for('jobs') }}">Find Jobs</a>
+    <a href="{{ url_for('companies') }}">Companies</a>
+    {% if current_role in ['employer','admin'] %}<a href="{{ url_for('talent') }}">Find Talent</a>{% endif %}
+    {% if current_role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin Control</a>{% endif %}
+    {% if current_role == 'employer' %}<a href="{{ url_for('employer_offers') }}">Offers</a>{% elif current_role == 'jobseeker' %}<a href="{{ url_for('candidate_offers') }}">Offers</a>{% endif %}
+    {% if current_user %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <span class="nav-user">{{ current_user }}</span>
+      <a class="nav-cta" href="{{ url_for('logout') }}">Sign out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="nav-cta" href="{{ url_for('register') }}">Create account</a>
+    {% endif %}
+  </nav>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><a class="brand footer-brand" href="{{ url_for('home') }}">smart<span class="brand-green">hire</span><sup>AI</sup></a><span>Connecting talent with opportunity.</span><span>© 2026 SmartHire AI</span></footer>
+<script src="{{ url_for('static',filename='js/app.js') }}"></script>
+</body></html>

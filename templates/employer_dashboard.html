@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+{% block title %}Company dashboard | SmartHire AI{% endblock %}
+{% block content %}
+<section class="dashboard-hero employer-hero">
+  <div><div class="eyebrow">COMPANY WORKSPACE</div><h1>Build your next team.</h1><p>One workspace for vacancies, incoming CVs, candidate discovery and hiring offers.</p></div>
+  <div class="hero-actions"><a class="btn btn-outline" href="{{ url_for('talent') }}">Find talent ↗</a><a class="btn btn-dark" href="{{ url_for('create_job') }}">＋ Publish a vacancy</a></div>
+</section>
+<section class="stats-row employer-stats">
+  <div><span class="stat-icon">▤</span><strong>{{ jobs|length }}</strong><span>Active & listed vacancies</span></div>
+  <div><span class="stat-icon">↙</span><strong>{{ counts.total or 0 }}</strong><span>CV applications received</span></div>
+  <div><span class="stat-icon">◷</span><strong>{{ counts.pending or 0 }}</strong><span>Applications awaiting review</span></div>
+  <div><span class="stat-icon">✉</span><strong>{{ offers.total or 0 }}</strong><span>Direct hiring offers sent</span></div>
+  <div><span class="stat-icon">◎</span><strong>{{ candidate_count }}</strong><span>Discoverable CV profiles</span></div>
+</section>
+<section class="dashboard-shortcuts">
+  <a href="{{ url_for('create_job') }}"><b>＋ Publish a vacancy</b><span>Tell candidates who you need</span></a>
+  <a href="{{ url_for('talent') }}"><b>⌕ Search candidates</b><span>Find skills, experience and CVs</span></a>
+  <a href="{{ url_for('employer_offers') }}"><b>↗ Hiring offers</b><span>Track your direct proposals</span></a>
+</section>
+<section class="section dashboard-section">
+  <div class="section-head"><div><div class="eyebrow">INCOMING TALENT</div><h2>All received applications</h2><p class="section-subtitle">Every candidate who has applied to any of your vacancies appears here with their CV and application status.</p></div></div>
+  {% if recent_applications %}
+  <div class="table-wrap dashboard-table"><table><thead><tr><th>Candidate</th><th>Vacancy</th><th>Contact</th><th>Skills match</th><th>CV</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for a in recent_applications %}<tr><td><b>{{ a.full_name }}</b><small class="table-sub">{{ a.email }}</small></td><td>{{ a.job_title }}</td><td>{{ a.phone or 'Not provided' }}</td><td><span class="match-score">{{ a.match_score }}%</span></td><td>{% if a.filename %}<a class="text-link" href="{{ url_for('download_resume',user_id=a.candidate_id) }}">Download CV ↗</a>{% else %}<span class="muted">No CV</span>{% endif %}</td><td><span class="status {{ a.status }}">{{ a.status }}</span></td><td><a class="small-btn offer-btn" href="{{ url_for('create_hiring_offer',candidate_id=a.candidate_id) }}">Send offer</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state">No applications have arrived yet. Publish a vacancy or search public CV profiles to find candidates.</div>{% endif %}
+</section>
+<section class="section dashboard-section compact-section">
+  <div class="section-head"><div><div class="eyebrow">YOUR OPEN ROLES</div><h2>Vacancy management</h2></div><a href="{{ url_for('create_job') }}">＋ Add vacancy</a></div>
+  {% if jobs %}<div class="job-grid">{% for job in jobs %}<article class="job-card"><div class="job-tags"><span class="job-type">{{ job.work_mode }} · {{ job.job_type }}</span>{% if job.urgency=='urgent' %}<span class="urgent-tag">Urgent hiring</span>{% endif %}</div><h3>{{ job.title }}</h3><p>{{ job.location }} · {{ job.category }}</p><p class="muted">Required: {{ job.skills }}</p><div class="job-card-bottom"><span>{{ job.status|replace('_',' ')|title }}</span><a href="{{ url_for('employer_applications',job_id=job.id) }}">View applicants ↗</a></div>
+<div class="vacancy-controls">
+{% if job.status == 'open' %}<form method="POST" action="{{ url_for('employer_job_status',job_id=job.id,status='on_hold') }}"><button class="small-btn" type="submit">Put on hold</button></form>{% else %}<form method="POST" action="{{ url_for('employer_job_status',job_id=job.id,status='open') }}"><button class="small-btn" type="submit">Reopen</button></form>{% endif %}
+{% if job.status != 'closed' %}<form method="POST" action="{{ url_for('employer_job_status',job_id=job.id,status='closed') }}"><button class="small-btn" type="submit">Close vacancy</button></form>{% endif %}
+<form method="POST" action="{{ url_for('employer_delete_job',job_id=job.id) }}" onsubmit="return confirm('Permanently delete this vacancy and its applications?')"><button class="small-btn danger-btn" type="submit">Remove</button></form>
+</div></article>{% endfor %}</div>{% else %}<div class="empty-state">No vacancies published. Add your first role to start receiving applications.</div>{% endif %}
+</section>
+<section class="section dashboard-section compact-section">
+  <div class="section-head"><div><div class="eyebrow">DIRECT RECRUITMENT</div><h2>Recent hiring offers</h2></div><a href="{{ url_for('employer_offers') }}">View all offers ↗</a></div>
+  {% if recent_offers %}<div class="offer-list">{% for offer in recent_offers %}<article class="offer-row"><div><b>{{ offer.full_name }}</b><span>{{ offer.job_title }} · {{ offer.salary or 'Salary not specified' }}</span></div><span class="status {{ offer.status }}">{{ offer.status }}</span></article>{% endfor %}</div>{% else %}<div class="empty-state">No direct hiring offers sent yet. Search candidates and send a proposal when you find a suitable match.</div>{% endif %}
+</section>
+{% endblock %}

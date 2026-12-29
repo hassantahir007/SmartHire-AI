@@ -1,0 +1,64 @@
+erDiagram
+    USERS ||--o{ JOBS : publishes
+    USERS ||--o| RESUMES : owns
+    USERS ||--o{ APPLICATIONS : submits
+    JOBS ||--o{ APPLICATIONS : receives
+    USERS ||--o{ HIRING_OFFERS : sends_or_receives
+    JOBS o|--o{ HIRING_OFFERS : may_reference
+
+    USERS {
+      int id PK
+      string full_name
+      string email UK
+      string password_hash
+      string role
+      string company_name
+      string phone
+      string location
+      string industry
+      string website
+      datetime created_at
+    }
+    JOBS {
+      int id PK
+      int employer_id FK
+      string title
+      string description
+      string skills
+      string location
+      string work_mode
+      string job_type
+      string urgency
+      string status
+      datetime created_at
+    }
+    RESUMES {
+      int id PK
+      int jobseeker_id FK,UK
+      string filename
+      string skills
+      boolean is_public
+      datetime uploaded_at
+    }
+    APPLICATIONS {
+      int id PK
+      int job_id FK
+      int jobseeker_id FK
+      int match_score
+      string status
+      datetime created_at
+    }
+    HIRING_OFFERS {
+      int id PK
+      int employer_id FK
+      int jobseeker_id FK
+      int job_id FK
+      string job_title
+      string salary
+      string work_mode
+      string location
+      string message
+      string status
+      datetime created_at
+      datetime responded_at
+    }

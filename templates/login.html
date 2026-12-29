@@ -1,0 +1,4 @@
+{% extends 'layout.html' %}{% block title %}Sign in | SmartHire AI{% endblock %}{% block content %}
+<section class="auth-section"><div class="auth-card"><div class="eyebrow">WELCOME BACK</div><h1>Good to see you.</h1><p class="muted">Sign in to continue your SmartHire AI journey.</p>
+<form method="POST"><label>Email address</label><input type="email" name="email" placeholder="you@example.com" required><label>Password</label><input type="password" name="password" placeholder="Enter your password" required><button class="btn btn-dark full" type="submit">Sign in to your account ↗</button></form>
+<p class="auth-switch">New to SmartHire AI? <a href="{{ url_for('register') }}">Create an account</a></p></div></section>{% endblock %}

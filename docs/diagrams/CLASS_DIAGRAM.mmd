@@ -1,0 +1,42 @@
+classDiagram
+    class User {
+      +int id
+      +string full_name
+      +string email
+      +string password_hash
+      +string role
+      +register()
+      +authenticate()
+    }
+    class Job {
+      +int id
+      +int employer_id
+      +string title
+      +string description
+      +string required_skills
+      +string status
+      +publish()
+      +changeStatus()
+    }
+    class Resume {
+      +int id
+      +int jobseeker_id
+      +string skills_text
+      +string education
+      +string experience
+      +save()
+    }
+    class Application {
+      +int id
+      +int job_id
+      +int jobseeker_id
+      +float match_score
+      +string status
+      +submit()
+      +updateStatus()
+    }
+    User "1" --> "0..*" Job : employer posts
+    User "1" --> "0..1" Resume : job seeker owns
+    User "1" --> "0..*" Application : candidate submits
+    Job "1" --> "0..*" Application : receives
+    Resume "1" --> "0..*" Application : supports

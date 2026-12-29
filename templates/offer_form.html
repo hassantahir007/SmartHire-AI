@@ -1,0 +1,9 @@
+{% extends 'layout.html' %}{% block title %}Send hiring offer | SmartHire AI{% endblock %}{% block content %}
+<section class="auth-section"><div class="auth-card wide"><div class="eyebrow">DIRECT HIRING PROPOSAL</div><h1>Send an offer to {{ candidate.full_name }}.</h1><p class="muted">This is a private proposal to the candidate, not a public vacancy. They can review and accept or decline it from their dashboard.</p>
+<form method="POST">
+<label>Link to one of your published vacancies (optional)</label><select name="job_id"><option value="">Create a direct role proposal</option>{% for job in vacancies %}<option value="{{ job.id }}">{{ job.title }} — {{ job.location }}</option>{% endfor %}</select>
+<div class="form-grid"><div><label>Job title (if no vacancy selected)</label><input name="job_title" placeholder="e.g. SEO Specialist"></div><div><label>Salary / package</label><input name="salary" placeholder="e.g. PKR 80,000–100,000"></div><div><label>Location (if no vacancy selected)</label><input name="location" placeholder="e.g. Lahore or Remote"></div><div><label>Work mode (if no vacancy selected)</label><select name="work_mode"><option>Remote</option><option>Hybrid</option><option>On-site</option></select></div></div>
+<label>Offer message and next steps</label><textarea name="message" rows="5" placeholder="Explain why you are contacting this candidate, the role expectations and how they should respond..." required></textarea>
+<p class="form-note">The candidate's CV is not attached to this offer. They have already uploaded it to their SmartHire AI profile.</p>
+<div class="hero-actions"><button class="btn btn-dark" type="submit">Send hiring proposal ↗</button><a class="btn btn-outline" href="{{ url_for('talent') }}">Cancel</a></div>
+</form></div></section>{% endblock %}

@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Automated testing cache
+.pytest_cache/
+
+# Virtual environment
+venv/
+.venv/
+
+# Database files
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+
+# Private CV uploads
+uploads/*
+
+# Environment and secret files
+.env
+.env.*
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db

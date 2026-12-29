@@ -1,0 +1,6 @@
+flowchart TB
+    B[Browser: HTML / CSS / JavaScript] --> P[Flask routes and controllers]
+    P --> S[Authentication, validation and business rules]
+    S --> M[Database access functions]
+    S --> K[Skill matching function]
+    M --> DB[(SQLite database)]

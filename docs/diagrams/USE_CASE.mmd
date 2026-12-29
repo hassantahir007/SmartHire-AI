@@ -1,0 +1,21 @@
+flowchart LR
+    JS[Job Seeker]
+    EMP[Employer]
+    SYS((SmartHire AI))
+    JS --> A([Register / Sign in])
+    JS --> B([Manage resume profile])
+    JS --> C([Browse and search jobs])
+    JS --> D([Apply for a job])
+    JS --> E([View application status])
+    EMP --> A
+    EMP --> F([Publish / manage jobs])
+    EMP --> G([Review applications])
+    EMP --> H([Update candidate status])
+    SYS --- A
+    SYS --- B
+    SYS --- C
+    SYS --- D
+    SYS --- E
+    SYS --- F
+    SYS --- G
+    SYS --- H

@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}{% block content %}
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow"><i></i> THE NEXT STEP IN YOUR CAREER</div>
+ <h1>Find work that<br><em>moves you</em><br><em>forward.</em></h1>
+ <p class="lead">Discover opportunities that match your skills. Meet employers who see your potential. Build what comes next.</p>
+ <div class="hero-actions"><a class="btn btn-dark" href="{{ url_for('jobs') }}">Explore opportunities ↗</a><a class="btn btn-outline" href="{{ url_for('register') }}">Create an account</a></div>
+ <div class="trust-line"><span class="avatar-stack"><b>J</b><b>A</b><b>M</b></span><span>One place for talent and opportunity.</span></div>
+ </div>
+ <div class="hero-art"><div class="orbit"></div><div class="match-card"><div class="match-top"><span class="brand-mark">S</span><span class="pill">SKILLS MATCHING</span></div><h2>Your next opportunity starts with your skills.</h2><div class="skill-tags"><span>Python</span><span>SQL</span><span>Product</span></div><hr><small>SMARTER CONNECTIONS</small><strong>Talent × Opportunity</strong><span class="card-dot">✓</span></div><div class="floating-note"><span class="check">✓</span><div><b>Skills first.</b><small>Find a stronger match.</small></div></div></div>
+</section>
+<section class="stats">
+ <div><strong>{{ stats.jobs }}</strong><span>Open opportunities</span></div><div><strong>{{ stats.employers }}</strong><span>Registered employers</span></div><div><strong>{{ stats.seekers }}</strong><span>Job seeker accounts</span></div>
+</section>
+<section class="section opportunities"><div class="section-head"><div><div class="eyebrow">MAKE YOUR NEXT MOVE</div><h2>Opportunities worth<br>looking into.</h2></div><a class="text-link" href="{{ url_for('jobs') }}">View all jobs ↗</a></div>
+ {% if featured %}<div class="job-grid">{% for job in featured %}<article class="job-card"><span class="job-type">{{ job.job_type }}</span><h3>{{ job.title }}</h3><p>{{ job.company_name or 'Employer' }} · {{ job.location }}</p><div class="job-card-bottom"><span>{{ job.salary or 'Salary not specified' }}</span><a href="{{ url_for('job_detail',job_id=job.id) }}">View role ↗</a></div></article>{% endfor %}</div>{% else %}<div class="empty-state">No opportunities published yet. Create an employer account to post the first vacancy.</div>{% endif %}
+</section>
+<section class="cta-band"><div><div class="eyebrow lime">YOUR NEXT CHAPTER</div><h2>Good work starts<br>with a good match.</h2></div><a class="btn btn-lime" href="{{ url_for('register') }}">Join SmartHire AI ↗</a></section>
+{% endblock %}

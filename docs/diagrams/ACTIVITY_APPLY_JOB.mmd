@@ -1,0 +1,15 @@
+flowchart TD
+    A([Start]) --> B[Job seeker signs in]
+    B --> C[Open job listings]
+    C --> D[Select an open job]
+    D --> E{Resume profile saved?}
+    E -- No --> F[Complete and save resume profile]
+    F --> C
+    E -- Yes --> G{Already applied?}
+    G -- Yes --> H[Show duplicate application message]
+    G -- No --> I[Compare candidate skills with required skills]
+    I --> J[Calculate match percentage]
+    J --> K[Save application as Pending]
+    K --> L[Show confirmation and match score]
+    H --> M([End])
+    L --> M

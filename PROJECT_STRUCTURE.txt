@@ -1,0 +1,21 @@
+SmartHire_AI_Professional/
+|-- app.py                         Flask routes, authentication, roles and workflows
+|-- database.py                    SQLite schema and skill matching logic
+|-- requirements.txt               Python dependencies
+|-- README.md                      Setup and usage guide
+|-- PROJECT_STRUCTURE.txt
+|-- docs/                           University project documentation
+|   |-- 00_PROJECT_OVERVIEW.md
+|   |-- 01_SRS_IEEE_STYLE.md
+|   |-- 02_DESIGN_ARCHITECTURE.md
+|   |-- 03_PROJECT_MANAGEMENT.md
+|   |-- 04_TEST_PLAN_AND_RTM.md
+|   |-- 05_USER_MANUAL_DEPLOYMENT.md
+|   |-- 06_STAKEHOLDER_ELICITATION_TEMPLATE.md
+|   `-- diagrams/                   Mermaid architecture, UML and ERD source
+|-- tests/                          Basic matching tests
+|-- templates/                      Flask/Jinja pages
+|-- static/css/style.css            Responsive UI and design system
+|-- static/js/app.js
+|-- uploads/resumes/                Private CV storage (created automatically)
+`-- instance/smarthire.db          SQLite database (created automatically)

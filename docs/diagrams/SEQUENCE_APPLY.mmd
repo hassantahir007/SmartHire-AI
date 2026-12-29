@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor Candidate
+    participant UI as Browser / Jinja UI
+    participant App as Flask Controller
+    participant Match as Skill Matcher
+    participant DB as SQLite
+    Candidate->>UI: Click Apply
+    UI->>App: POST /apply/job_id
+    App->>DB: Read open job and saved resume
+    DB-->>App: Job and resume records
+    App->>DB: Check existing application
+    DB-->>App: No duplicate
+    App->>Match: Compare candidate skills and required skills
+    Match-->>App: Match percentage
+    App->>DB: Insert application with Pending status
+    DB-->>App: Commit successful
+    App-->>UI: Redirect with confirmation and score

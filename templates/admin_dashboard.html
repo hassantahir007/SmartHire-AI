@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}{% block title %}Admin control centre | SmartHire AI{% endblock %}{% block content %}
+<section class="dashboard-hero"><div><div class="eyebrow">SECURITY & PLATFORM CONTROL</div><h1>Admin control centre.</h1><p>Monitor registered candidates and companies, review flagged accounts and manage published vacancies.</p></div></section>
+<section class="stats admin-stats">
+<div><strong>{{ stats.users }}</strong><span>Total accounts</span></div><div><strong>{{ stats.candidates }}</strong><span>Job seekers</span></div><div><strong>{{ stats.companies }}</strong><span>Companies</span></div><div><strong>{{ stats.open_jobs }}</strong><span>Open vacancies</span></div><div><strong>{{ stats.applications }}</strong><span>Applications</span></div><div><strong>{{ stats.flagged }}</strong><span>Flagged accounts</span></div><div><strong>{{ stats.suspended }}</strong><span>Suspended accounts</span></div>
+</section>
+<section class="section admin-section">
+<div class="section-head"><div><div class="eyebrow">ACCOUNT DIRECTORY</div><h2>All registered candidates and companies</h2><p class="section-subtitle">Review account details, registration email, contact information and activity.</p></div></div>
+<div class="table-wrap"><table class="admin-table"><thead><tr><th>Profile</th><th>Account details</th><th>Contact & location</th><th>Activity</th><th>Risk / status</th><th>Administrator actions</th></tr></thead><tbody>
+{% for u in users %}<tr>
+<td>{% if u.profile_image %}<img class="admin-avatar" src="{{ url_for('admin_profile_image',user_id=u.id) }}" alt="Profile photo">{% else %}<span class="admin-avatar avatar-fallback">{{ u.full_name[:1]|upper }}</span>{% endif %}<b>{{ u.full_name }}</b><small class="table-sub">{{ u.role|title }}</small></td>
+<td><b>{{ u.email }}</b><small class="table-sub">Joined {{ u.created_at }}</small>{% if u.role=='employer' %}<small class="table-sub">{{ u.company_name }}</small><small class="table-sub">{{ u.industry or 'Industry not provided' }}</small><small class="table-sub">{{ u.company_description or '' }}</small>{% else %}<small class="table-sub">{{ u.headline or '' }}</small><small class="table-sub">{{ u.experience or '' }} · {{ u.education or '' }}</small>{% endif %}</td>
+<td>{{ u.phone or 'Phone not provided' }}<small class="table-sub">{{ u.location or 'Location not provided' }}</small>{% if u.website %}<small class="table-sub">{{ u.website }}</small>{% endif %}</td>
+<td>{% if u.role=='jobseeker' %}{{ u.application_count }} applications{% else %}{{ u.vacancy_count }} vacancies{% endif %}</td>
+<td><span class="status {{ u.account_status }}">{{ u.account_status }}</span>{% if u.scam_flag %}<span class="status rejected">Flagged for review</span><small class="table-sub">{{ u.scam_reason }}</small>{% else %}<span class="status accepted">No flag</span>{% endif %}</td>
+<td class="admin-actions">
+{% if u.scam_flag %}<form method="POST" action="{{ url_for('admin_unflag_user',user_id=u.id) }}"><button class="small-btn" type="submit">Remove flag</button></form>{% else %}<form method="POST" action="{{ url_for('admin_flag_user',user_id=u.id) }}"><input class="admin-reason" name="reason" placeholder="Reason for review"><button class="small-btn warning-btn" type="submit">Flag account</button></form>{% endif %}
+{% if u.account_status=='active' %}<form method="POST" action="{{ url_for('admin_user_status',user_id=u.id,status='suspended') }}" onsubmit="return confirm('Suspend this account?')"><button class="small-btn" type="submit">Suspend</button></form>{% else %}<form method="POST" action="{{ url_for('admin_user_status',user_id=u.id,status='active') }}"><button class="small-btn" type="submit">Reactivate</button></form>{% endif %}
+<form method="POST" action="{{ url_for('admin_delete_user',user_id=u.id) }}" onsubmit="return confirm('Permanently remove this account and its related records? This cannot be undone.')"><button class="small-btn danger-btn" type="submit">Remove account</button></form>
+</td></tr>{% else %}<tr><td colspan="6">No registered accounts yet.</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="form-note">A scam flag is an internal review label, not proof of wrongdoing. Review evidence before suspending or removing an account.</p>
+</section>
+<section class="section admin-section">
+<div class="section-head"><div><div class="eyebrow">VACANCY MODERATION</div><h2>All company vacancies</h2><p class="section-subtitle">Place suspicious vacancies on hold, close them or remove them from the platform.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Vacancy</th><th>Company / registered email</th><th>Location</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for j in jobs %}<tr><td><b>{{ j.title }}</b><small class="table-sub">{{ j.category }} · {{ j.work_mode }} · {{ j.job_type }}</small></td><td>{{ j.company_name }}<small class="table-sub">{{ j.employer_email }}</small></td><td>{{ j.location }}</td><td>{% if j.urgency=='urgent' %}<span class="urgent-tag">Urgent</span>{% else %}Standard{% endif %}</td><td><span class="status {{ j.status }}">{{ j.status|replace('_',' ') }}</span></td><td class="admin-actions">
+{% if j.status=='open' %}<form method="POST" action="{{ url_for('admin_job_status',job_id=j.id,status='on_hold') }}"><button class="small-btn" type="submit">Hold</button></form>{% else %}<form method="POST" action="{{ url_for('admin_job_status',job_id=j.id,status='open') }}"><button class="small-btn" type="submit">Reopen</button></form>{% endif %}
+<form method="POST" action="{{ url_for('admin_job_status',job_id=j.id,status='closed') }}"><button class="small-btn" type="submit">Close</button></form>
+<form method="POST" action="{{ url_for('admin_delete_job',job_id=j.id) }}" onsubmit="return confirm('Permanently delete this vacancy and its applications?')"><button class="small-btn danger-btn" type="submit">Remove</button></form>
+</td></tr>{% else %}<tr><td colspan="6">No vacancies have been published.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
